@@ -1,0 +1,101 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "API",
+    "description": "Auto-generated API documentation using swagger-autogen",
+    "version": "1.0.0"
+  },
+  "host": "localhost:4001",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "securityDefinitions": {
+    "bearerAuth": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "Enter your bearer token in the format: Bearer <token>"
+    }
+  },
+  "paths": {
+    "${config.API.prefix}/${config.API.version}/health": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "config.API.prefix",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "config.API.version",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "${config.API.prefix}/${config.API.version}/tools/": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "config.API.prefix",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "config.API.version",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "isPopular",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    }
+  }
+}
